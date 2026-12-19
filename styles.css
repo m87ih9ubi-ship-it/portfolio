@@ -104,7 +104,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   border:1px solid rgba(122,168,255,.4);
   background:linear-gradient(160deg, rgba(47,107,255,.35), rgba(4,6,10,.2));
   box-shadow:0 0 60px rgba(47,107,255,.5), inset 0 0 24px rgba(47,107,255,.28);
-  font-family:var(--display);font-size:26px;letter-spacing:.06em;color:#dbe7ff;
+  object-fit:contain;
   animation:markPulse 2.4s var(--ease) infinite;
 }
 @keyframes markPulse{0%,100%{box-shadow:0 0 40px rgba(47,107,255,.35), inset 0 0 18px rgba(47,107,255,.2)}50%{box-shadow:0 0 90px rgba(47,107,255,.75), inset 0 0 28px rgba(47,107,255,.4)}}
@@ -141,7 +141,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   border:1px solid rgba(122,168,255,.4);
   background:linear-gradient(160deg, rgba(47,107,255,.4), rgba(4,6,10,.1));
   box-shadow:0 0 22px rgba(47,107,255,.45);
-  font-size:11px;letter-spacing:.02em;color:#e8f0ff;
+  object-fit:contain;
 }
 .brand-text{display:none}
 @media(min-width:760px){.brand-text{display:inline}}
