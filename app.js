@@ -164,6 +164,115 @@
     }, { passive: true });
   }
 
+  /* ---------- hero spotlight over the portrait ---------- */
+  function spotlight() {
+    var frame = $('.portrait-frame');
+    if (!frame) return;
+    var bot = $('.portrait-bot', frame);
+    var beam = $('.portrait-beam', frame);
+    if (!bot) return;
+    var canHover = window.matchMedia('(hover: hover)').matches;
+    var FACTORS = [0.62, 0.82, 1];
+    var rings = $$('.pb', bot).map(function (el, i) {
+      return { el: el, img: $('img', el), f: FACTORS[i] || 1, r: 60 };
+    });
+    if (!rings.length) return;
+
+    var W = 0, H = 0, R = 120;
+    var x = 0, y = 0, tx = 0, ty = 0;
+    var t = 0, auto = true, lastInput = 0, raf = null, onScreen = false;
+
+    function apply() {
+      rings.forEach(function (ring) {
+        var r = ring.r;
+        ring.el.style.transform = 'translate3d(' + (x - r).toFixed(1) + 'px,' + (y - r).toFixed(1) + 'px,0)';
+        if (ring.img) ring.img.style.transform = 'translate3d(' + (r - x).toFixed(1) + 'px,' + (r - y).toFixed(1) + 'px,0)';
+      });
+      if (beam) beam.style.transform = 'translate3d(' + (x - R).toFixed(1) + 'px,' + (y - R).toFixed(1) + 'px,0)';
+    }
+
+    function measure() {
+      W = frame.clientWidth;
+      H = frame.clientHeight;
+      if (!W || !H) return;
+      R = Math.round(Math.max(68, Math.min(140, W * 0.27)));
+      frame.style.setProperty('--spot-r', R + 'px');
+      rings.forEach(function (ring) {
+        ring.r = Math.round(R * ring.f);
+        ring.el.style.width = (ring.r * 2) + 'px';
+        ring.el.style.height = (ring.r * 2) + 'px';
+        if (ring.img) { ring.img.style.width = W + 'px'; ring.img.style.height = H + 'px'; }
+      });
+      if (!x && !y) { x = tx = W * 0.62; y = ty = H * 0.26; }
+      apply();
+    }
+
+    function aim(clientX, clientY) {
+      var r = frame.getBoundingClientRect();
+      var px = clientX - r.left - frame.clientLeft;
+      var py = clientY - r.top - frame.clientTop;
+      tx = Math.max(-R * 0.35, Math.min(W + R * 0.35, px));
+      ty = Math.max(-R * 0.35, Math.min(H + R * 0.35, py));
+      auto = false;
+      lastInput = performance.now();
+    }
+
+    function loop() {
+      t += 0.016;
+      if (auto) {
+        tx = W * (0.64 + 0.18 * Math.sin(t * 0.52));
+        ty = H * (0.30 + 0.13 * Math.sin(t * 0.79 + 1.2));
+      } else if (!canHover && performance.now() - lastInput > 3200) {
+        auto = true;
+      }
+      var k = auto ? 0.06 : 0.18;
+      x += (tx - x) * k;
+      y += (ty - y) * k;
+      apply();
+      raf = requestAnimationFrame(loop);
+    }
+
+    function start() { if (!raf) { raf = requestAnimationFrame(loop); } }
+    function stop() { if (raf) { cancelAnimationFrame(raf); raf = null; } }
+
+    measure();
+    window.addEventListener('resize', measure);
+    window.addEventListener('orientationchange', measure);
+
+    frame.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'mouse' && !canHover) return;
+      aim(e.clientX, e.clientY);
+    }, { passive: true });
+
+    frame.addEventListener('touchstart', function (e) {
+      if (e.touches && e.touches[0]) aim(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    frame.addEventListener('touchmove', function (e) {
+      if (e.touches && e.touches[0]) aim(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+
+    if (reduce) {
+      x = tx = W * 0.68; y = ty = H * 0.24;
+      apply();
+      frame.classList.add('is-spot');
+      return;
+    }
+
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          onScreen = en.isIntersecting;
+          if (onScreen) { frame.classList.add('is-spot'); start(); }
+          else { stop(); }
+        });
+      }, { threshold: 0.05 });
+      io.observe(frame);
+    } else {
+      frame.classList.add('is-spot');
+      start();
+    }
+  }
+
   /* ---------- smooth anchor for reduced-motion users ---------- */
   function anchors() {
     $$('a[href^="#"]').forEach(function (a) {
@@ -186,6 +295,7 @@
     bars();
     glow();
     parallax();
+    spotlight();
     anchors();
   }
 
