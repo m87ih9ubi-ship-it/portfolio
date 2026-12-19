@@ -428,7 +428,7 @@ section{position:relative;padding:clamp(64px,9vw,132px) 0}
   transition:transform .45s var(--ease),border-color .45s,box-shadow .45s;
 }
 .project::before{
-  content:"";position:absolute;inset:0;
+  content:"";position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(600px circle at var(--mx,50%) var(--my,50%), rgba(47,107,255,.18), transparent 55%);
   opacity:0;transition:opacity .45s;
 }
@@ -449,6 +449,7 @@ section{position:relative;padding:clamp(64px,9vw,132px) 0}
 .tag.is-accent{color:#cfe0ff;border-color:rgba(47,107,255,.6);background:rgba(47,107,255,.14)}
 .project p{margin:0;color:#a9b6cd;font-size:14.5px;max-width:62ch}
 .project-link{
+  position:relative;z-index:1;
   display:inline-flex;align-items:center;gap:10px;white-space:nowrap;
   font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-2);
   border:1px solid rgba(47,107,255,.45);border-radius:999px;padding:12px 20px;
