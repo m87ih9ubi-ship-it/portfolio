@@ -30,6 +30,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/xray.css">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -130,8 +131,10 @@
           <span class="float-chip chip-2">مقيم في مصر</span>
           <div class="portrait-frame">
             <img src="/assets/portrait.jpg" width="480" height="600" alt="صورة محمود نبيه">
-            <div class="portrait-bot" aria-hidden="true"><i class="pb pb-3"><img src="/assets/portrait-cyborg-sm.jpg" width="480" height="600" alt="" decoding="async"></i><i class="pb pb-2"><img src="/assets/portrait-cyborg-sm.jpg" width="480" height="600" alt="" decoding="async"></i><i class="pb pb-1"><img src="/assets/portrait-cyborg.jpg" width="480" height="600" alt="" decoding="async"></i></div>
+            <div class="portrait-bot" aria-hidden="true"><i class="pb pb-3"><img src="/assets/portrait-cyborg-sm.jpg" width="480" height="600" alt="" decoding="async"><img class="xray-in" src="/assets/portrait-cyborg-xray.png" width="960" height="1200" alt="" aria-hidden="true" decoding="async"></i><i class="pb pb-2"><img src="/assets/portrait-cyborg-sm.jpg" width="480" height="600" alt="" decoding="async"><img class="xray-in" src="/assets/portrait-cyborg-xray.png" width="960" height="1200" alt="" aria-hidden="true" decoding="async"></i><i class="pb pb-1"><img src="/assets/portrait-cyborg.jpg" width="480" height="600" alt="" decoding="async"><img class="xray-in" src="/assets/portrait-cyborg-xray.png" width="960" height="1200" alt="" aria-hidden="true" decoding="async"></i></div>
             <div class="portrait-beam" aria-hidden="true"></div>
+            <img class="portrait-xray" src="/assets/portrait-xray.png" width="480" height="600" alt="" aria-hidden="true" decoding="async">
+            <button class="phone-hot" type="button" aria-pressed="false" aria-label="شوف مكونات الموبايل"></button>
             <div class="portrait-tag"><span>محمود نبيه</span><b>مصر</b></div>
           </div>
         </div>
@@ -377,5 +380,6 @@
 </footer>
 
 <script src="/app.js" defer></script>
+  <script src="/xray.js" defer></script>
 </body>
 </html>

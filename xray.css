@@ -1,0 +1,25 @@
+/* ---- phone x-ray: hovering the phone in the hero portrait reveals its insides ---- */
+.portrait-frame{isolation:isolate}
+.portrait-xray{
+  position:absolute;inset:0;z-index:0;width:100%;height:100%;
+  opacity:0;pointer-events:none;
+  transition:opacity .32s var(--ease);
+  will-change:opacity;
+}
+.portrait-frame.is-xray .portrait-xray{opacity:1}
+
+/* the same teardown, painted inside the spotlight rings over the cyborg frame */
+.xray-in{opacity:0;transition:opacity .32s var(--ease)}
+.portrait-frame.is-xray .xray-in{opacity:1}
+
+/* hit area = the phone in the photo (480x600 source, phone 374.9,237 -> 435.1,360.5) */
+.phone-hot{
+  position:absolute;z-index:4;left:77.4%;top:38.9%;width:13.8%;height:21.6%;
+  padding:0;border:0;background:transparent;cursor:crosshair;
+  -webkit-tap-highlight-color:transparent;
+  transition:box-shadow .3s var(--ease);
+}
+.phone-hot:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:12px}
+@media (prefers-reduced-motion: reduce){
+  .portrait-xray,.xray-in{transition:none}
+}

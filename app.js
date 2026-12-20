@@ -174,7 +174,7 @@
     var canHover = window.matchMedia('(hover: hover)').matches;
     var FACTORS = [0.62, 0.82, 1];
     var rings = $$('.pb', bot).map(function (el, i) {
-      return { el: el, img: $('img', el), f: FACTORS[i] || 1, r: 60 };
+      return { el: el, imgs: $$('img', el), f: FACTORS[i] || 1, r: 60 };
     });
     if (!rings.length) return;
 
@@ -186,7 +186,9 @@
       rings.forEach(function (ring) {
         var r = ring.r;
         ring.el.style.transform = 'translate3d(' + (x - r).toFixed(1) + 'px,' + (y - r).toFixed(1) + 'px,0)';
-        if (ring.img) ring.img.style.transform = 'translate3d(' + (r - x).toFixed(1) + 'px,' + (r - y).toFixed(1) + 'px,0)';
+        ring.imgs.forEach(function (img) {
+          img.style.transform = 'translate3d(' + (r - x).toFixed(1) + 'px,' + (r - y).toFixed(1) + 'px,0)';
+        });
       });
       if (beam) beam.style.transform = 'translate3d(' + (x - R).toFixed(1) + 'px,' + (y - R).toFixed(1) + 'px,0)';
     }
@@ -201,7 +203,7 @@
         ring.r = Math.round(R * ring.f);
         ring.el.style.width = (ring.r * 2) + 'px';
         ring.el.style.height = (ring.r * 2) + 'px';
-        if (ring.img) { ring.img.style.width = W + 'px'; ring.img.style.height = H + 'px'; }
+        ring.imgs.forEach(function (img) { img.style.width = W + 'px'; img.style.height = H + 'px'; });
       });
       if (!x && !y) { x = tx = W * 0.62; y = ty = H * 0.26; }
       apply();
